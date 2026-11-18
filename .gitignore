@@ -1,0 +1,9 @@
+# Real passwords / tokens - never upload these
+secrets.h
+cam_secrets.h
+
+# Build files
+build/
+*.bin
+*.elf
+.vscode/
