@@ -32,6 +32,7 @@ firmware/
     cam_secrets_example.h        copy to cam_secrets.h and fill in
 docs/
   wiring.md                   pin table for the breadboards
+  servo_fan_wiring.svg        diagram: door lock servo + fan
 ```
 
 ---
@@ -57,6 +58,14 @@ docs/
 | 15 | Sharp IR GP2Y0A21 | Outside – garage | Car / person |
 
 Outputs: siren (buzzer), red/green/yellow LEDs, SG90 servo door lock, 5V fan (driven by an L293D), OLED screen.
+
+---
+
+## Wiring diagram – door lock + fan
+
+![Door lock servo and fan wiring](docs/servo_fan_wiring.svg)
+
+All other pins: [docs/wiring.md](docs/wiring.md)
 
 ---
 
