@@ -13,7 +13,7 @@
 //  Libraries (Arduino IDE -> Library Manager):
 //   Adafruit MCP23017 Arduino Library, Adafruit SSD1306, Adafruit GFX,
 //   MFRC522 (GithubCommunity), ESP32Servo, UniversalTelegramBot, ArduinoJson
-//  Board: "ESP32 Dev Module"
+//  Board: "NodeMCU-32S" (or "ESP32 Dev Module")
 //
 //  Pins and settings:  config.h
 //  WiFi / code / Telegram:  secrets.h  (copy secrets_example.h -> secrets.h)
@@ -71,6 +71,7 @@ String alarmReason = "";
 int    wrongCodes  = 0;
 bool   locked      = false;
 bool   fanOn       = false;
+bool   sirenOn     = false;
 
 // ---------------------------------------------------------------------
 //  Sensor values
@@ -168,8 +169,8 @@ void updateOutputs() {
   bool blink = (now / 500) % 2;
 
   // Siren
-  bool siren = (mode == ALARM && now < sirenUntilMs) || now < beepUntilMs;
-  digitalWrite(PIN_SIREN, siren ? HIGH : LOW);
+  sirenOn = (mode == ALARM && now < sirenUntilMs) || now < beepUntilMs;
+  digitalWrite(PIN_SIREN, sirenOn ? SIREN_ACTIVE : !SIREN_ACTIVE);
 
   // Red = alarm, Green = armed (blinks in delays)
   digitalWrite(PIN_LED_RED,   mode == ALARM ? blink : LOW);
@@ -185,7 +186,7 @@ void updateOutputs() {
   digitalWrite(PIN_FAN, fanOn ? HIGH : LOW);
 }
 
-bool sirenIsOn() { return digitalRead(PIN_SIREN) == HIGH; }
+bool sirenIsOn() { return sirenOn; }
 
 // ---------------------------------------------------------------------
 //  Modes
@@ -626,8 +627,8 @@ void setup() {
   delay(300);
   Serial.println("\n===== SRF Smart Home Security - Team 22 =====");
 
-  // Outputs
-  pinMode(PIN_SIREN, OUTPUT);      digitalWrite(PIN_SIREN, LOW);
+  // Outputs (siren first: the buzzer module sounds when its pin is LOW)
+  pinMode(PIN_SIREN, OUTPUT);      digitalWrite(PIN_SIREN, !SIREN_ACTIVE);
   pinMode(PIN_FAN, OUTPUT);        digitalWrite(PIN_FAN, LOW);
   pinMode(PIN_LED_RED, OUTPUT);
   pinMode(PIN_LED_GREEN, OUTPUT);
