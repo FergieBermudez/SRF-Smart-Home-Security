@@ -103,15 +103,21 @@ stateDiagram-v2
 | 14 | Ultrasonic HC-SR04 | Outside – entrance | Someone approaching |
 | 15 | Sharp IR GP2Y0A21 | Outside – garage | Car / person |
 
-**Outputs:** siren · red/green/yellow LEDs · SG90 servo door lock · 30 mm 5 V fan (L293D) · OLED screen
+**Outputs:** buzzer siren · red/green/yellow LEDs · SG90 servo door lock · ventilation fan (2N2222) · OLED screen
 
 ---
 
 ## 🔧 Wiring
 
-<p align="center"><img src="docs/servo_fan_wiring.svg" alt="Door lock servo and fan wiring" width="520"></p>
+| Output | ESP32 pin | | Output | ESP32 pin |
+|---|---|---|---|---|
+| 🔴 Red LED (alarm) | GPIO 26 | | 📢 Siren (LOW = on) | GPIO 25 |
+| 🟢 Green LED (armed) | GPIO 14 | | 🔒 Servo lock | GPIO 4 |
+| 🟡 Yellow LED (WiFi) | GPIO 2 | | 🌀 Fan (2N2222) | GPIO 15 |
 
-Every other pin is in **[docs/wiring.md](docs/wiring.md)** and in `config.h`.
+OLED: SDA 21 · SCL 22. Every pin is in **[docs/wiring.md](docs/wiring.md)** and in `config.h`.
+
+> **Test the outputs first:** upload `firmware/Output_Test/Output_Test.ino`. It lights each LED, beeps, moves the lock, spins the fan and shows each step on the OLED.
 
 ---
 
@@ -119,6 +125,7 @@ Every other pin is in **[docs/wiring.md](docs/wiring.md)** and in `config.h`.
 
 ~~~text
 firmware/
+  Output_Test/                  quick test for the LEDs, siren, servo, fan and OLED
   Smart_Home_Security/          main ESP32 (open the .ino in Arduino IDE)
     Smart_Home_Security.ino       main program
     config.h                      ALL pins and settings
@@ -131,7 +138,6 @@ web/
   index.html                    readable copy of the dashboard (+ demo mode)
 docs/
   wiring.md                     pin table for the breadboards
-  servo_fan_wiring.svg          door lock + fan diagram
   banner.svg                    this page's banner
 ~~~
 
@@ -163,7 +169,7 @@ docs/
 
 1. In `firmware/Smart_Home_Security/` copy `secrets_example.h` → **`secrets.h`**.
 2. Fill in WiFi, alarm code, Telegram token + chat ID, and `CAMERA_IP`.
-3. Open `Smart_Home_Security.ino`. **Board: ESP32 Dev Module.** Upload.
+3. Open `Smart_Home_Security.ino`. **Board: NodeMCU-32S.** Upload (hold **BOOT** if it gets stuck on Connecting).
 4. Serial Monitor **115200** shows which parts were found and the dashboard address.
 </details>
 
