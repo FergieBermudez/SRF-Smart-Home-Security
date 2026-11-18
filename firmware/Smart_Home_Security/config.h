@@ -27,21 +27,22 @@
 #define PIN_ACCEL_Y        33     // ADXL335 Y axis           (Room 2, safe)
 
 // ----- Ultrasonic HC-SR04 (Outside) -----
-#define PIN_US_TRIG        25
-#define PIN_US_ECHO        26     // use a voltage divider (5V -> 3.3V)!
+#define PIN_US_TRIG        27
+#define PIN_US_ECHO        13     // use a voltage divider (5V -> 3.3V)!
 
 // ----- RFID RC522 (Outside) - SPI, powered by 3.3V ONLY -----
 #define PIN_RFID_SS        5
-#define PIN_RFID_RST       4
+#define PIN_RFID_RST       16
 // SCK = 18, MISO = 19, MOSI = 23 (default ESP32 SPI pins)
 
-// ----- Outputs -----
-#define PIN_SIREN          27     // buzzer/siren through a transistor
-#define PIN_SERVO          13     // SG90 door lock
-#define PIN_FAN            14     // L293D enable pin (fan motor)
-#define PIN_LED_RED        16     // alarm
-#define PIN_LED_GREEN      17     // armed / exit delay
-#define PIN_LED_YELLOW     2      // WiFi status (solid = connected)
+// ----- Outputs (wiring picture 4 of 4) -----
+#define PIN_SIREN          25     // buzzer module I/O (low-level trigger)
+#define SIREN_ACTIVE       LOW    // LOW = sound, HIGH = silent
+#define PIN_SERVO          4      // SG90 door lock
+#define PIN_FAN            15     // 2N2222 base through 1k (HIGH = fan on)
+#define PIN_LED_RED        26     // alarm            (330 ohm)
+#define PIN_LED_GREEN      14     // armed / delays   (330 ohm)
+#define PIN_LED_YELLOW     2      // WiFi status      (330 ohm)
 
 // ----- MCP23017 port A (pins 0..7) : digital sensors -----
 #define MCP_PIR            0      // GPA0  PIR HC-SR501        (Room 1)
