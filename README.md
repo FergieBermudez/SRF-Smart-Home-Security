@@ -3,14 +3,6 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ESP32-x4%20NodeMCU--32S-22d3ee?style=for-the-badge&logo=espressif&logoColor=white" alt="4 x ESP32">
-  <img src="https://img.shields.io/badge/ESP32--CAM-AI%20Thinker-f43f5e?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32-CAM">
-  <img src="https://img.shields.io/badge/ESP--NOW-wireless-a78bfa?style=for-the-badge" alt="ESP-NOW">
-  <img src="https://img.shields.io/badge/Arduino-IDE%202-00979D?style=for-the-badge&logo=arduino&logoColor=white" alt="Arduino IDE">
-  <img src="https://img.shields.io/badge/App-iPhone%20%C2%B7%20iPad%20%C2%B7%20laptop-facc15?style=for-the-badge&logo=safari&logoColor=black" alt="App">
-</p>
-
-<p align="center">
   <b>A model house that protects itself.</b><br>
   Three sensor boards talk wirelessly to one main board, a camera watches the front door,<br>
   and everything shows up live on your phone. No router, no internet, no app store.
@@ -283,7 +275,4 @@ docs/               banner, system map, wiring notes
 
 ---
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Team%2022-SRF-0b1020?style=flat-square&labelColor=22d3ee" alt="Team 22">
-  <br><sub>CDA4630 Embedded System Design</sub>
-</p>
+<p align="center"><b>Team 22 · SRF</b><br><sub>CDA4630 Embedded System Design</sub></p>
