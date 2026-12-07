@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f472b6"/></marker>
+<pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity="0.04"/></pattern></defs>
+<rect width="1280" height="700" rx="24" fill="#0b1020"/><rect width="1280" height="700" rx="24" fill="url(#g)"/>
+<text x="48" y="58" font-size="26" font-weight="800" fill="#fff">How the boards talk to each other</text>
+<text x="48" y="86" font-size="15" fill="#94a3b8">No router needed: sensors use ESP-NOW (channel 1), the camera makes its own WiFi for the app</text>
+<rect x="48" y="120" width="330" height="180" rx="16" fill="#111a33" stroke="#f97316" stroke-opacity="0.7" stroke-width="2"/>
+<rect x="48" y="120" width="6" height="180" rx="3" fill="#f97316"/>
+<text x="70" y="152" font-size="18" font-weight="800" fill="#fff">Room 1</text>
+<text x="70" y="172" font-size="12.5" fill="#f97316" font-weight="600">living room + kitchen</text>
+<text x="362" y="152" font-size="12" text-anchor="end" fill="#64748b" font-weight="700">ESP32</text>
+<circle cx="76" cy="196" r="3.5" fill="#f97316"/><text x="88" y="200" font-size="14" fill="#cbd5e1">Motion (Sharp IR)</text>
+<circle cx="76" cy="218" r="3.5" fill="#f97316"/><text x="88" y="222" font-size="14" fill="#cbd5e1">Flame sensor</text>
+<circle cx="76" cy="240" r="3.5" fill="#f97316"/><text x="88" y="244" font-size="14" fill="#cbd5e1">Gas / smoke MQ-2</text>
+<circle cx="76" cy="262" r="3.5" fill="#f97316"/><text x="88" y="266" font-size="14" fill="#cbd5e1">Temperature MCP9700</text>
+<circle cx="76" cy="284" r="3.5" fill="#f97316"/><text x="88" y="288" font-size="14" fill="#cbd5e1">Panic button</text>
+<rect x="48" y="320" width="330" height="134" rx="16" fill="#111a33" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="2"/>
+<rect x="48" y="320" width="6" height="134" rx="3" fill="#a78bfa"/>
+<text x="70" y="352" font-size="18" font-weight="800" fill="#fff">Room 2</text>
+<text x="70" y="372" font-size="12.5" fill="#a78bfa" font-weight="600">bedroom + bathroom</text>
+<text x="362" y="352" font-size="12" text-anchor="end" fill="#64748b" font-weight="700">ESP32</text>
+<circle cx="76" cy="396" r="3.5" fill="#a78bfa"/><text x="88" y="400" font-size="14" fill="#cbd5e1">Sound sensor</text>
+<circle cx="76" cy="418" r="3.5" fill="#a78bfa"/><text x="88" y="422" font-size="14" fill="#cbd5e1">Water leak sensor</text>
+<circle cx="76" cy="440" r="3.5" fill="#a78bfa"/><text x="88" y="444" font-size="14" fill="#cbd5e1">Safe tilt (ADXL335)</text>
+<rect x="48" y="474" width="330" height="200" rx="16" fill="#111a33" stroke="#34d399" stroke-opacity="0.7" stroke-width="2"/>
+<rect x="48" y="474" width="6" height="200" rx="3" fill="#34d399"/>
+<text x="70" y="506" font-size="18" font-weight="800" fill="#fff">Outside</text>
+<text x="70" y="526" font-size="12.5" fill="#34d399" font-weight="600">front door + driveway</text>
+<text x="362" y="506" font-size="12" text-anchor="end" fill="#64748b" font-weight="700">ESP32</text>
+<circle cx="76" cy="550" r="3.5" fill="#34d399"/><text x="88" y="554" font-size="14" fill="#cbd5e1">RFID card reader</text>
+<circle cx="76" cy="572" r="3.5" fill="#34d399"/><text x="88" y="576" font-size="14" fill="#cbd5e1">4x4 keypad (code / A arm / B disarm)</text>
+<circle cx="76" cy="594" r="3.5" fill="#34d399"/><text x="88" y="598" font-size="14" fill="#cbd5e1">Porch ultrasonic HC-SR04</text>
+<circle cx="76" cy="616" r="3.5" fill="#34d399"/><text x="88" y="620" font-size="14" fill="#cbd5e1">Driveway IR · doormat FSR</text>
+<circle cx="76" cy="638" r="3.5" fill="#34d399"/><text x="88" y="642" font-size="14" fill="#cbd5e1">Door switch</text>
+<rect x="520" y="200" width="300" height="220" rx="16" fill="#111a33" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="2"/>
+<rect x="520" y="200" width="6" height="220" rx="3" fill="#22d3ee"/>
+<text x="542" y="232" font-size="18" font-weight="800" fill="#fff">Main board</text>
+<text x="542" y="252" font-size="12.5" fill="#22d3ee" font-weight="600">the brain + outputs</text>
+<text x="804" y="232" font-size="12" text-anchor="end" fill="#64748b" font-weight="700">ESP32</text>
+<circle cx="548" cy="276" r="3.5" fill="#22d3ee"/><text x="560" y="280" font-size="14" fill="#cbd5e1">Alarm logic (armed / disarmed)</text>
+<circle cx="548" cy="298" r="3.5" fill="#22d3ee"/><text x="560" y="302" font-size="14" fill="#cbd5e1">Siren · red/green/yellow LEDs</text>
+<circle cx="548" cy="320" r="3.5" fill="#22d3ee"/><text x="560" y="324" font-size="14" fill="#cbd5e1">Servo door lock</text>
+<circle cx="548" cy="342" r="3.5" fill="#22d3ee"/><text x="560" y="346" font-size="14" fill="#cbd5e1">Ventilation fan</text>
+<circle cx="548" cy="364" r="3.5" fill="#22d3ee"/><text x="560" y="368" font-size="14" fill="#cbd5e1">OLED screen</text>
+<circle cx="548" cy="386" r="3.5" fill="#22d3ee"/><text x="560" y="390" font-size="14" fill="#cbd5e1">Phone app at 192.168.4.10</text>
+<rect x="940" y="120" width="292" height="190" rx="16" fill="#111a33" stroke="#f43f5e" stroke-opacity="0.7" stroke-width="2"/>
+<rect x="940" y="120" width="6" height="190" rx="3" fill="#f43f5e"/>
+<text x="962" y="152" font-size="18" font-weight="800" fill="#fff">Door camera</text>
+<text x="962" y="172" font-size="12.5" fill="#f43f5e" font-weight="600">ESP32-CAM (AI Thinker)</text>
+<text x="1216" y="152" font-size="12" text-anchor="end" fill="#64748b" font-weight="700">CAM</text>
+<circle cx="968" cy="196" r="3.5" fill="#f43f5e"/><text x="980" y="200" font-size="14" fill="#cbd5e1">Makes WiFi: SRF-Door-Cam</text>
+<circle cx="968" cy="218" r="3.5" fill="#f43f5e"/><text x="980" y="222" font-size="14" fill="#cbd5e1">Live video :81/stream</text>
+<circle cx="968" cy="240" r="3.5" fill="#f43f5e"/><text x="980" y="244" font-size="14" fill="#cbd5e1">Alert photo on bad card,</text>
+<circle cx="968" cy="262" r="3.5" fill="#f43f5e"/><text x="980" y="266" font-size="14" fill="#cbd5e1">wrong code, doorbell, door</text>
+<rect x="940" y="420" width="292" height="200" rx="16" fill="#111a33" stroke="#facc15" stroke-opacity="0.7" stroke-width="2"/>
+<rect x="940" y="420" width="6" height="200" rx="3" fill="#facc15"/>
+<text x="962" y="452" font-size="18" font-weight="800" fill="#fff">Phone · iPad · laptop</text>
+<text x="962" y="472" font-size="12.5" fill="#facc15" font-weight="600">any web browser</text>
+<text x="1216" y="452" font-size="12" text-anchor="end" fill="#64748b" font-weight="700">APP</text>
+<circle cx="968" cy="496" r="3.5" fill="#facc15"/><text x="980" y="500" font-size="14" fill="#cbd5e1">Join WiFi SRF-Door-Cam</text>
+<circle cx="968" cy="518" r="3.5" fill="#facc15"/><text x="980" y="522" font-size="14" fill="#cbd5e1">Open http://192.168.4.10</text>
+<circle cx="968" cy="540" r="3.5" fill="#facc15"/><text x="980" y="544" font-size="14" fill="#cbd5e1">See every sensor live</text>
+<circle cx="968" cy="562" r="3.5" fill="#facc15"/><text x="980" y="566" font-size="14" fill="#cbd5e1">Arm / Disarm / Unlock / Fan</text>
+<circle cx="968" cy="584" r="3.5" fill="#facc15"/><text x="980" y="588" font-size="14" fill="#cbd5e1">Live camera + last photo</text>
+<path d="M378 210 C450 210 450 280 516 290" fill="none" stroke="#22d3ee" stroke-width="2.5"  marker-end="url(#ar)"/>
+<path d="M378 387 C450 387 460 345 516 345" fill="none" stroke="#22d3ee" stroke-width="2.5"  marker-end="url(#ar)"/>
+<path d="M378 574 C455 574 460 400 516 400" fill="none" stroke="#22d3ee" stroke-width="2.5"  marker-end="url(#ar)"/>
+<rect x="413.8" y="236" width="68.4" height="22" rx="11" fill="#0b1020" stroke="#22d3ee" stroke-opacity="0.6"/><text x="448" y="252" font-size="12" font-weight="700" text-anchor="middle" fill="#22d3ee">ESP-NOW</text>
+<rect x="413.8" y="373" width="68.4" height="22" rx="11" fill="#0b1020" stroke="#22d3ee" stroke-opacity="0.6"/><text x="448" y="389" font-size="12" font-weight="700" text-anchor="middle" fill="#22d3ee">ESP-NOW</text>
+<rect x="413.8" y="506" width="68.4" height="22" rx="11" fill="#0b1020" stroke="#22d3ee" stroke-opacity="0.6"/><text x="448" y="522" font-size="12" font-weight="700" text-anchor="middle" fill="#22d3ee">ESP-NOW</text>
+<path d="M378 640 C700 690 880 560 960 312" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ar2)"/>
+<rect x="625.0" y="636" width="270.0" height="22" rx="11" fill="#0b1020" stroke="#f472b6" stroke-opacity="0.6"/><text x="760" y="652" font-size="12" font-weight="700" text-anchor="middle" fill="#f472b6">Outside events → camera takes photo</text>
+<path d="M820 250 C870 250 890 215 936 215" fill="none" stroke="#22d3ee" stroke-width="2.5"  marker-end="url(#ar)"/>
+<rect x="807.8" y="176" width="140.4" height="22" rx="11" fill="#0b1020" stroke="#22d3ee" stroke-opacity="0.6"/><text x="878" y="192" font-size="12" font-weight="700" text-anchor="middle" fill="#22d3ee">joins camera WiFi</text>
+<path d="M936 500 C880 500 870 400 824 400" fill="none" stroke="#facc15" stroke-width="2.5"  marker-end="url(#ar)"/>
+<rect x="835.0" y="464" width="90.0" height="22" rx="11" fill="#0b1020" stroke="#facc15" stroke-opacity="0.6"/><text x="880" y="480" font-size="12" font-weight="700" text-anchor="middle" fill="#facc15">sensor app</text>
+<path d="M1086 416 L1086 316" fill="none" stroke="#facc15" stroke-width="2.5"  marker-end="url(#ar)"/>
+<rect x="1041.0" y="354" width="90.0" height="22" rx="11" fill="#0b1020" stroke="#facc15" stroke-opacity="0.6"/><text x="1086" y="370" font-size="12" font-weight="700" text-anchor="middle" fill="#facc15">live video</text>
+</svg>
