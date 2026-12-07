@@ -172,89 +172,228 @@ void handleOutsideEvent() {
 
 
 // ===================== DASHBOARD (web page) =====================
-const char DASH_HTML[] PROGMEM = R"HTML(<!doctype html><html><head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SRF Smart Home</title>
+const char DASH_HTML[] PROGMEM = R"HTML(<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SRF Home">
+<meta name="theme-color" content="#070b14">
+<title>SRF Home</title>
 <style>
-body{font-family:system-ui,sans-serif;background:#0f1218;color:#e8e8e8;margin:0;padding:14px}
-h1{font-size:20px;margin:0 0 4px}.sub{color:#8a93a3;font-size:13px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.card{background:#1a1f29;border-radius:12px;padding:14px}
-.card h2{font-size:15px;margin:0 0 10px;color:#9fb3ff}
-.row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #262c38;font-size:14px}
-.row:last-child{border:0}.ok{color:#5fd38d}.bad{color:#ff6b6b;font-weight:600}.mid{color:#ffc857}
-#banner{border-radius:12px;padding:14px;font-size:18px;font-weight:700;text-align:center;margin-bottom:12px;background:#1d3b2a}
-#banner.alarm{background:#5a1717;animation:b 1s infinite}@keyframes b{50%{background:#8a1f1f}}
-#banner.armed{background:#3b3216}
-button{background:#2b3446;color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;margin:4px 0;width:100%}
-button.red{background:#7a2323}button.green{background:#1f6b3e}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-img{width:100%;border-radius:10px;background:#000;min-height:120px}
-.ev{font-size:14px;color:#ffc857}
-</style></head><body>
-<h1>SRF Smart Home Security</h1><div class="sub">Team 22 &middot; live dashboard</div>
-<div id="banner">Connecting...</div>
+:root{--bg:#070b14;--card:#0f1626;--card2:#141d31;--line:#1e2a42;--txt:#e8eefc;--dim:#8391ad;--cy:#22d3ee;--ok:#34d399;--warn:#fbbf24;--bad:#f43f5e;--vio:#a78bfa}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg) radial-gradient(1200px 600px at 50% -200px,#10213f 0,var(--bg) 60%) no-repeat;color:var(--txt);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+header svg{flex:none}
+header h1{font-size:19px;margin:0;letter-spacing:.5px}
+header small{display:block;color:var(--dim);font-size:12px;font-weight:500;letter-spacing:0}
+.conn{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2s infinite}
+.conn.off .dot{background:var(--bad);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}100%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+.grid{display:grid;gap:14px;grid-template-columns:1fr;align-items:start}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
+@media(min-width:1050px){.grid{grid-template-columns:1.1fr 1fr 1fr}.hero{grid-row:span 2}}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:16px}
+.card h2{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.pill{margin-left:auto;font-size:11px;letter-spacing:.5px;padding:3px 9px;border-radius:99px;background:rgba(52,211,153,.12);color:var(--ok);border:1px solid rgba(52,211,153,.35)}
+.pill.off{background:rgba(244,63,94,.12);color:var(--bad);border-color:rgba(244,63,94,.4)}
+/* hero */
+.hero{text-align:center;padding:22px 16px}
+.ring{position:relative;width:190px;height:190px;margin:4px auto 14px}
+.ring>svg{position:absolute;inset:0}
+.ring .glow{position:absolute;inset:18px;border-radius:50%;background:radial-gradient(circle,var(--st) 0,transparent 70%);opacity:.22}
+.ring .ico{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#state{font-size:28px;font-weight:800;letter-spacing:3px;color:var(--st)}
+#stateSub{color:var(--dim);font-size:14px;margin-top:4px;min-height:19px}
+.hero{--st:var(--ok)}
+.hero.armed{--st:var(--warn)}
+.hero.alarm{--st:var(--bad);animation:flash 1s infinite}
+@keyframes flash{50%{box-shadow:0 0 0 2px var(--bad),0 0 40px rgba(244,63,94,.45)}}
+.arc{transition:stroke .3s;stroke:var(--st)}
+.spin{transform-origin:95px 95px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:600 15px/1 inherit;font-family:inherit;padding:15px 10px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .08s,background .2s,border-color .2s}
+.btn:active{transform:scale(.96)}
+.btn.arm{background:linear-gradient(180deg,#4a3a10,#3a2d0b);border-color:#6b5414;color:#fde68a}
+.btn.dis{background:linear-gradient(180deg,#0f4430,#0b3424);border-color:#166b4a;color:#bbf7d0}
+.btn.on{border-color:var(--cy);background:rgba(34,211,238,.12);color:#a5f3fc}
+.btn small{font-weight:500;color:var(--dim);font-size:12px}
+.event{margin-top:16px;display:flex;gap:10px;align-items:center;text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.event b{display:block;font-size:11px;letter-spacing:1px;color:var(--dim);font-weight:700}
+/* camera */
+.cam{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.cam img{width:100%;height:100%;object-fit:cover;display:block}
+.cam .tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;letter-spacing:1px;padding:4px 8px;border-radius:8px;background:rgba(244,63,94,.9)}
+.cam .tag.alt{background:rgba(251,191,36,.95);color:#1a1300}
+.cam .none{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:14px;text-align:center;padding:20px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tabs button{appearance:none;border:1px solid var(--line);background:none;color:var(--dim);font:600 11px inherit;font-family:inherit;padding:5px 10px;border-radius:99px;letter-spacing:.5px}
+.tabs button.sel{color:var(--txt);background:var(--card2);border-color:#2c3b5c}
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;transition:border-color .25s,background .25s}
+.tile .top{display:flex;align-items:center;justify-content:space-between}
+.tile .em{font-size:20px}
+.tile .lbl{font-size:12px;color:var(--dim);font-weight:600}
+.tile .val{font-size:16px;font-weight:700}
+.tile i{width:9px;height:9px;border-radius:50%;background:var(--ok);display:block}
+.tile.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}.tile.warn i{background:var(--warn)}.tile.warn .val{color:#fde68a}
+.tile.bad{border-color:rgba(244,63,94,.6);background:rgba(244,63,94,.1)}.tile.bad i{background:var(--bad);animation:blink .8s infinite}.tile.bad .val{color:#fecdd3}
+.tile.idle i{background:#475569}
+@keyframes blink{50%{opacity:.25}}
+.bar{height:6px;border-radius:9px;background:#1b2538;overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad));transition:width .5s}
+.offline .tile{opacity:.4}
+/* house map */
+.map svg{width:100%;height:auto;display:block}
+.map text.s{font:600 7.5px -apple-system,Segoe UI,sans-serif;fill:#5b6987;letter-spacing:.3px;text-anchor:middle}
+.map text{font:700 11px -apple-system,Segoe UI,sans-serif;fill:#8391ad;letter-spacing:1px}
+.sd{fill:#34d399;transition:fill .3s}
+.sd.warn{fill:#fbbf24}.sd.bad{fill:#f43f5e}
+.sd.bad,.sd.warn{animation:blink .8s infinite}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border:0}.row span:last-child{font-weight:700}
+.g{color:var(--ok)}.y{color:var(--warn)}.r{color:var(--bad)}
+footer{color:#4b5875;text-align:center;font-size:12px;margin-top:18px}
+</style></head><body><div class="wrap">
+
+<header>
+<svg width="34" height="38" viewBox="0 0 120 134"><path d="M60 4L112 22V60C112 95 90 120 60 130C30 120 8 95 8 60V22Z" fill="rgba(34,211,238,.1)" stroke="#22d3ee" stroke-width="8"/><path d="M36 66L54 84L88 46" fill="none" stroke="#22d3ee" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1>SRF HOME<small>Team 22 security</small></h1>
+<div class="conn" id="conn"><span class="dot"></span><span id="connTxt">Connecting</span></div>
+</header>
+
 <div class="grid">
-<div class="card"><h2>Controls</h2><div class="btns">
-<button class="red" onclick="cmd('a')">Arm</button><button class="green" onclick="cmd('d')">Disarm</button>
-<button onclick="cmd('u')">Unlock door 10 s</button><button onclick="cmd('f')">Fan on/off</button>
-</div><div class="row"><span>Last event</span><span class="ev" id="ev">-</span></div></div>
-<div class="card"><h2>Front door camera</h2><img id="cam"><div class="sub" style="margin-top:6px">Last alert photo:</div><img id="last"></div>
-<div class="card"><h2>Room 1 &middot; living room + kitchen <span id="on1"></span></h2>
-<div class="row"><span>Motion</span><span id="mot"></span></div>
-<div class="row"><span>Fire</span><span id="fire"></span></div>
-<div class="row"><span>Gas / smoke</span><span id="gas"></span></div>
-<div class="row"><span>Temperature</span><span id="temp"></span></div>
-<div class="row"><span>Panic button</span><span id="panic"></span></div></div>
-<div class="card"><h2>Room 2 &middot; bedroom + bathroom <span id="on2"></span></h2>
-<div class="row"><span>Sound</span><span id="snd"></span></div>
-<div class="row"><span>Water leak</span><span id="wtr"></span></div>
-<div class="row"><span>Safe</span><span id="safe"></span></div></div>
-<div class="card"><h2>Outside &middot; front door <span id="on3"></span></h2>
-<div class="row"><span>Door</span><span id="door"></span></div>
-<div class="row"><span>Door lock</span><span id="lock"></span></div>
-<div class="row"><span>Doormat</span><span id="mat"></span></div>
-<div class="row"><span>Porch (ultrasonic)</span><span id="porch"></span></div>
-<div class="row"><span>Driveway (IR)</span><span id="drive"></span></div></div>
-<div class="card"><h2>Outputs</h2>
-<div class="row"><span>Siren</span><span id="siren"></span></div>
-<div class="row"><span>Fan</span><span id="fan"></span></div></div>
+
+<section class="card hero" id="hero">
+ <div class="ring">
+  <div class="glow"></div>
+  <svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="84" fill="none" stroke="#1b2538" stroke-width="10"/>
+   <g class="spin"><circle class="arc" cx="95" cy="95" r="84" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="380 148"/></g></svg>
+  <div class="ico"><svg width="70" height="78" viewBox="0 0 120 134"><path d="M60 4L112 22V60C112 95 90 120 60 130C30 120 8 95 8 60V22Z" fill="none" stroke="currentColor" stroke-width="8" style="color:var(--st)"/><path id="glyph" d="M36 66L54 84L88 46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" style="color:var(--st)"/></svg></div>
+ </div>
+ <div id="state">—</div>
+ <div id="stateSub">Connecting to the main board…</div>
+ <div class="seg">
+  <button class="btn arm" onclick="cmd('a',this)">🔒 Arm</button>
+  <button class="btn dis" onclick="cmd('d',this)">🔓 Disarm</button>
+  <button class="btn" id="bUnlock" onclick="cmd('u',this)">🚪 Unlock <small>10 s</small></button>
+  <button class="btn" id="bFan" onclick="cmd('f',this)">🌀 Fan <small id="fanTxt">off</small></button>
+ </div>
+ <div class="event"><span style="font-size:20px">🕑</span><div><b>LAST EVENT</b><span id="ev">—</span></div></div>
+</section>
+
+<section class="card">
+ <h2>📹 Front door <div class="tabs"><button id="tLive" class="sel" onclick="camTab(0)">LIVE</button><button id="tLast" onclick="camTab(1)">LAST ALERT</button></div></h2>
+ <div class="cam"><img id="cam" alt=""><div class="none" id="camNone">Camera offline<br>Is the ESP32-CAM on?</div><span class="tag" id="camTag">● LIVE</span></div>
+</section>
+
+<section class="card map">
+ <h2>🏠 House</h2>
+ <svg viewBox="0 0 320 214">
+  <path d="M10 70L160 8L310 70" fill="none" stroke="#2c3b5c" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="24" y="66" width="272" height="112" rx="8" fill="#0b1220" stroke="#2c3b5c" stroke-width="3"/>
+  <line x1="160" y1="66" x2="160" y2="178" stroke="#2c3b5c" stroke-width="2" stroke-dasharray="5 5"/>
+  <rect x="140" y="146" width="40" height="32" fill="#141d31" stroke="#2c3b5c" stroke-width="2"/>
+  <text x="38" y="86">ROOM 1</text><text x="174" y="86">ROOM 2</text><text x="26" y="202">OUTSIDE</text>
+  <circle id="m_mot" class="sd" cx="60" cy="112" r="7"/><circle id="m_fire" class="sd" cx="92" cy="112" r="7"/><circle id="m_gas" class="sd" cx="124" cy="112" r="7"/>
+  <circle id="m_panic" class="sd" cx="60" cy="146" r="7"/><circle id="m_heat" class="sd" cx="92" cy="146" r="7"/>
+  <circle id="m_snd" class="sd" cx="196" cy="112" r="7"/><circle id="m_wtr" class="sd" cx="228" cy="112" r="7"/><circle id="m_safe" class="sd" cx="260" cy="112" r="7"/>
+  <circle id="m_door" class="sd" cx="160" cy="162" r="6"/>
+  <circle id="m_mat" class="sd" cx="160" cy="190" r="6"/><circle id="m_porch" class="sd" cx="100" cy="190" r="6"/><circle id="m_car" class="sd" cx="250" cy="190" r="6"/>
+ <text class="s" x="60" y="124">MOTION</text><text class="s" x="92" y="124">FIRE</text><text class="s" x="124" y="124">GAS</text><text class="s" x="60" y="158">PANIC</text><text class="s" x="92" y="158">TEMP</text><text class="s" x="196" y="124">SOUND</text><text class="s" x="228" y="124">WATER</text><text class="s" x="260" y="124">SAFE</text><text class="s" x="100" y="206">PORCH</text><text class="s" x="250" y="206">CAR</text><text class="s" x="196" y="192">MAT</text>
+ </svg>
+</section>
+
+<section class="card" id="c1">
+ <h2>🛋️ Room 1 <span class="pill" id="on1">online</span></h2>
+ <div class="tiles">
+  <div class="tile" id="t_mot"><div class="top"><span class="em">🚶</span><i></i></div><span class="lbl">Motion</span><span class="val" id="v_mot">—</span></div>
+  <div class="tile" id="t_fire"><div class="top"><span class="em">🔥</span><i></i></div><span class="lbl">Fire</span><span class="val" id="v_fire">—</span></div>
+  <div class="tile" id="t_gas"><div class="top"><span class="em">💨</span><i></i></div><span class="lbl">Gas / smoke</span><span class="val" id="v_gas">—</span><div class="bar"><span id="gasBar"></span></div></div>
+  <div class="tile" id="t_temp"><div class="top"><span class="em">🌡️</span><i></i></div><span class="lbl">Temperature</span><span class="val" id="v_temp">—</span></div>
+  <div class="tile" id="t_panic" style="grid-column:span 2"><div class="top"><span class="em">🆘</span><i></i></div><span class="lbl">Panic button</span><span class="val" id="v_panic">—</span></div>
+ </div>
+</section>
+
+<section class="card" id="c2">
+ <h2>🛏️ Room 2 <span class="pill" id="on2">online</span></h2>
+ <div class="tiles">
+  <div class="tile" id="t_snd"><div class="top"><span class="em">🔊</span><i></i></div><span class="lbl">Sound</span><span class="val" id="v_snd">—</span></div>
+  <div class="tile" id="t_wtr"><div class="top"><span class="em">💧</span><i></i></div><span class="lbl">Water leak</span><span class="val" id="v_wtr">—</span></div>
+  <div class="tile" id="t_safe" style="grid-column:span 2"><div class="top"><span class="em">🔐</span><i></i></div><span class="lbl">Safe</span><span class="val" id="v_safe">—</span></div>
+ </div>
+</section>
+
+<section class="card" id="c3">
+ <h2>🌳 Outside <span class="pill" id="on3">online</span></h2>
+ <div class="tiles">
+  <div class="tile" id="t_door"><div class="top"><span class="em">🚪</span><i></i></div><span class="lbl">Front door</span><span class="val" id="v_door">—</span></div>
+  <div class="tile" id="t_lock"><div class="top"><span class="em">🔒</span><i></i></div><span class="lbl">Door lock</span><span class="val" id="v_lock">—</span></div>
+  <div class="tile" id="t_porch"><div class="top"><span class="em">🧍</span><i></i></div><span class="lbl">Porch</span><span class="val" id="v_porch">—</span></div>
+  <div class="tile" id="t_car"><div class="top"><span class="em">🚗</span><i></i></div><span class="lbl">Driveway</span><span class="val" id="v_car">—</span></div>
+  <div class="tile" id="t_mat" style="grid-column:span 2"><div class="top"><span class="em">🟫</span><i></i></div><span class="lbl">Doormat</span><span class="val" id="v_mat">—</span></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>⚙️ Outputs</h2>
+ <div class="row"><span>📢 Siren</span><span id="o_siren">—</span></div>
+ <div class="row"><span>🌀 Fan</span><span id="o_fan">—</span></div>
+ <div class="row"><span>🔒 Door lock</span><span id="o_lock">—</span></div>
+ <div class="row"><span>🛡️ System</span><span id="o_sys">—</span></div>
+</section>
+
+</div>
+<footer>SRF Smart Home Security · Team 22 · CDA4630</footer>
 </div>
 <script>
-const camHost='192.168.4.1';
-document.getElementById('cam').src='http://'+camHost+':81/stream';
-function set(id,txt,cls){const e=document.getElementById(id);e.textContent=txt;e.className=cls||'';}
-function on(id,v){set(id,v?'online':'offline',v?'ok':'bad');}
-let lastPhoto='';
-async function tick(){
- try{
-  const d=await (await fetch('/data')).json();
-  const b=document.getElementById('banner');
-  if(d.alarm){b.textContent='ALARM: '+d.alarm;b.className='alarm';}
-  else if(d.armed){b.textContent='ARMED';b.className='armed';}
-  else{b.textContent='Disarmed - all good';b.className='';}
-  on('on1',d.on1);on('on2',d.on2);on('on3',d.on3);
-  set('mot',d.motion?'MOTION':'none',d.motion?'mid':'ok');
-  set('fire',d.flame?'FIRE!':'no',d.flame?'bad':'ok');
-  set('gas',!d.gasReady?'warming up':(d.gasAlarm?'GAS! ('+d.gas+')':'ok ('+d.gas+')'),d.gasAlarm?'bad':(d.gasReady?'ok':'mid'));
-  set('temp',d.temp.toFixed(1)+' C',d.heat?'bad':'');
-  set('panic',d.panic?'PRESSED!':'ready',d.panic?'bad':'ok');
-  set('snd',d.noise?'NOISE':'quiet',d.noise?'mid':'ok');
-  set('wtr',d.wet?'WATER!':'dry',d.wet?'bad':'ok');
-  set('safe',d.moved?'MOVED!':'still',d.moved?'bad':'ok');
-  set('door',d.door?'OPEN':'shut',d.door?'mid':'ok');
-  set('lock',d.unlocked?'UNLOCKED':'locked',d.unlocked?'mid':'ok');
-  set('mat',d.mat?'someone there':'empty',d.mat?'mid':'ok');
-  set('porch',(d.porch<0?'--':d.porch+' cm')+(d.person?' PERSON':''),d.person?'mid':'');
-  set('drive',d.drive+' cm'+(d.car?' CAR':''),d.car?'mid':'');
-  set('siren',d.alarm?'ON':'off',d.alarm?'bad':'ok');
-  set('fan',d.fan?'ON':'off',d.fan?'mid':'ok');
-  set('ev',d.event+' ('+d.eventAgo+' s ago)','ev');
-  if(d.event!==lastPhoto){lastPhoto=d.event;document.getElementById('last').src='http://'+camHost+'/last?t='+Date.now();}
- }catch(e){const b=document.getElementById('banner');b.textContent='Lost connection to main board';b.className='alarm';}
+var CAM='192.168.4.1',$=function(i){return document.getElementById(i)},camMode=0,lastEv='',camOk=false;
+function tile(k,txt,st,m){var t=$('t_'+k);t.className='tile '+(st||'');$('v_'+k).textContent=txt;var d=$('m_'+(m||k));if(d)d.setAttribute('class','sd '+(st&&st!=='idle'?st:''));}
+function online(n,v){var p=$('on'+n);p.textContent=v?'online':'offline';p.className='pill'+(v?'':' off');$('c'+n).classList.toggle('offline',!v);}
+function camTab(m){camMode=m;$('tLive').className=m?'':'sel';$('tLast').className=m?'sel':'';loadCam();}
+function loadCam(){var i=$('cam');$('camTag').textContent=camMode?'LAST ALERT':'● LIVE';$('camTag').className='tag'+(camMode?' alt':'');
+ i.onload=function(){$('camNone').style.display='none';i.style.visibility='visible';camOk=true};i.onerror=function(){$('camNone').style.display='flex';i.style.visibility='hidden';camOk=false};
+ i.src=camMode?'http://'+CAM+'/last?t='+Date.now():'http://'+CAM+':81/stream';}
+function ago(s){return s<60?s+' s ago':s<3600?Math.floor(s/60)+' min ago':Math.floor(s/3600)+' h ago'}
+function render(d){
+ var h=$('hero');
+ if(d.alarm){h.className='card hero alarm';$('state').textContent='ALARM';$('stateSub').textContent=d.alarm;$('glyph').setAttribute('d','M60 38V74M60 92V94');}
+ else if(d.armed){h.className='card hero armed';$('state').textContent='ARMED';$('stateSub').textContent='Watching doors, motion and the safe';$('glyph').setAttribute('d','M36 66L54 84L88 46');}
+ else{h.className='card hero';$('state').textContent='DISARMED';$('stateSub').textContent='Safety sensors are still on';$('glyph').setAttribute('d','M36 66L54 84L88 46');}
+ online(1,d.on1);online(2,d.on2);online(3,d.on3);
+ tile('mot',d.motion?'Motion':'Clear',d.motion?'warn':'');
+ tile('fire',d.flame?'FIRE!':'No fire',d.flame?'bad':'');
+ var gp=Math.min(100,Math.round(d.gas/40));$('gasBar').style.width=(d.gasReady?gp:0)+'%';
+ tile('gas',!d.gasReady?'Warming up':(d.gasAlarm?'GAS! '+d.gas:'Clean air'),d.gasAlarm?'bad':(d.gasReady?'':'idle'));
+ tile('temp',d.temp.toFixed(1)+' °C',d.heat?'bad':'','heat');
+ tile('panic',d.panic?'PRESSED!':'Ready',d.panic?'bad':'');
+ tile('snd',d.noise?'Noise!':'Quiet',d.noise?'warn':'');
+ tile('wtr',d.wet?'WATER!':'Dry',d.wet?'bad':'');
+ tile('safe',d.moved?'MOVED!':'Still',d.moved?'bad':'');
+ tile('door',d.door?'Open':'Closed',d.door?'warn':'');
+ tile('lock',d.unlocked?'Unlocked':'Locked',d.unlocked?'warn':'','x');
+ tile('porch',d.person?'Person · '+d.porch+' cm':(d.porch<0?'Nobody':d.porch+' cm'),d.person?'warn':'');
+ tile('car',d.car?'Car · '+d.drive+' cm':'Empty',d.car?'warn':'');
+ tile('mat',d.mat?'Someone on it':'Empty',d.mat?'warn':'');
+ $('o_siren').innerHTML=d.alarm?'<span class="r">ON</span>':'<span class="g">Off</span>';
+ $('o_fan').innerHTML=d.fan?'<span class="y">ON</span>':'<span class="g">Off</span>';
+ $('o_lock').innerHTML=d.unlocked?'<span class="y">Unlocked</span>':'<span class="g">Locked</span>';
+ $('o_sys').innerHTML=d.alarm?'<span class="r">Alarm</span>':d.armed?'<span class="y">Armed</span>':'<span class="g">Disarmed</span>';
+ $('fanTxt').textContent=d.fan?'on':'off';$('bFan').classList.toggle('on',!!d.fan);$('bUnlock').classList.toggle('on',!!d.unlocked);
+ $('ev').textContent=d.event?d.event+' · '+ago(d.eventAgo):'Nothing yet';
+ if(d.event&&d.event!==lastEv){var first=lastEv==='';lastEv=d.event;if(camMode||!camOk)loadCam();}
 }
-async function cmd(c){await fetch('/cmd?c='+c);tick();}
-setInterval(tick,1000);tick();
+function setConn(ok){$('conn').className='conn'+(ok?'':' off');$('connTxt').textContent=ok?'Live':'No connection';
+ if(!ok){var h=$('hero');h.className='card hero alarm';$('state').textContent='OFFLINE';$('stateSub').textContent='Lost connection to the main board';}}
+function tick(){fetch('/data',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){setConn(true);render(d)}).catch(function(){setConn(false)});}
+function cmd(c,b){if(b){b.style.opacity=.6;setTimeout(function(){b.style.opacity=1},300)}fetch('/cmd?c='+c).then(tick);}
+loadCam();tick();setInterval(tick,1000);setInterval(function(){if(!camOk&&!camMode)loadCam()},10000);
 </script></body></html>)HTML";
 
 void handleRoot() { web.send_P(200, "text/html", DASH_HTML); }
