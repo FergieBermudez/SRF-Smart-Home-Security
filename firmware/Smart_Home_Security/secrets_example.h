@@ -25,4 +25,4 @@
 // If the house WiFi is not found, the ESP32 makes its own WiFi network
 // so you can still open the website (camera and Telegram won't work then).
 #define FALLBACK_AP_SSID   "SRF-Security"
-#define FALLBACK_AP_PASS   "srf12345"     // at least 8 characters
+#define FALLBACK_AP_PASS   "CHANGE_ME_PASSWORD"     // at least 8 characters
