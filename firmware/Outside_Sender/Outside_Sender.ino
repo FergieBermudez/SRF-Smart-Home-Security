@@ -38,8 +38,8 @@
 #define WIFI_CHANNEL    1      // must be the same on all ESP32s
 
 // ----- Cards that may open the door (UID from the Serial Monitor) -----
-const char* CARDS[] = {"A9E84473", "A668231F"};   // blue tag + white card
-const char* DOOR_CODE = "1234";
+const char* CARDS[] = {"AAAAAAAA", "BBBBBBBB"};   // replace with your card UIDs
+const char* DOOR_CODE = "CHANGE_ME";   // set your own keypad code
 
 // ----- The message (MUST be the same in the receiver and the CAM) -----
 typedef struct __attribute__((packed)) {
