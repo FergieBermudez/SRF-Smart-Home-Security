@@ -13,7 +13,7 @@
 //  Door lock: good card/code outside -> servo UNLOCKS for 10 s, then locks.
 //  Fan: turns on with gas/smoke or very hot in Room 1 (to clear the air).
 //  Libraries also: ESP32Servo
-//  DASHBOARD (phone + laptop): connect to WiFi "SRF-Door-Cam" (password srf12345),
+//  DASHBOARD (phone + laptop): connect to WiFi "SRF-Door-Cam" (password CHANGE_ME_PASSWORD),
 //  then open  http://192.168.4.10   (live sensors, camera, Arm/Disarm/Unlock/Fan)
 //  Serial Monitor:  b = beep on/off   a = arm   d = disarm   u = unlock 10 s   f = fan on/off
 // =====================================================================
@@ -42,7 +42,7 @@
 #define WIFI_CHANNEL    1
 // The ESP32-CAM makes this WiFi on channel 1; the main board joins it for the dashboard
 const char* DASH_SSID = "SRF-Door-Cam";
-const char* DASH_PASS = "srf12345";
+const char* DASH_PASS = "CHANGE_ME_PASSWORD";
 IPAddress DASH_IP(192, 168, 4, 10), DASH_GW(192, 168, 4, 1), DASH_MASK(255, 255, 255, 0);
 WebServer web(80);
 #define OFFLINE_MS      3000
@@ -475,7 +475,7 @@ void setup() {
   web.on("/data", handleData);
   web.on("/cmd", handleCmd);
   web.begin();
-  Serial.println("Dashboard: join WiFi SRF-Door-Cam (srf12345), open http://192.168.4.10");
+  Serial.println("Dashboard: join WiFi SRF-Door-Cam (CHANGE_ME_PASSWORD), open http://192.168.4.10");
 }
 
 void loop() {
