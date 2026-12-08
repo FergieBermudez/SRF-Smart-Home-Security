@@ -75,7 +75,7 @@ The main board runs the app itself, so there's **nothing to install**. It works 
 
 **Open it**
 1. Power on the **camera** and the **main board**.
-2. Go to **Settings → Wi-Fi** and join **`SRF-Door-Cam`**. The password is `srf12345`.<br><sub>iPhone/iPad says "No Internet Connection"? That's normal, stay connected.</sub>
+2. Go to **Settings → Wi-Fi** and join **`SRF-Door-Cam`**. The password is the one set as `CAM_AP_PASS` in `firmware/Door_Cam/Door_Cam.ino`.<br><sub>iPhone/iPad says "No Internet Connection"? That's normal, stay connected.</sub>
 3. Open Safari or Chrome and go to **`http://192.168.4.10`**.
 4. Optional: tap **Share → Add to Home Screen** and it opens like a real app.
 
