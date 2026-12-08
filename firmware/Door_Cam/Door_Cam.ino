@@ -1,6 +1,6 @@
 // =====================================================================
 //  SRF Smart Home Security - DOOR CAM  (ESP32-CAM at the front door)
-//  1. Makes its own WiFi "SRF-Door-Cam" (password srf12345) with live video:
+//  1. Makes its own WiFi "SRF-Door-Cam" (password CHANGE_ME_PASSWORD) with live video:
 //        http://192.168.4.1/          page with the video
 //        http://192.168.4.1:81/stream video only (port 81)
 //        http://192.168.4.1/capture   one photo
@@ -24,7 +24,7 @@
 
 #define WIFI_CHANNEL    1      // must be the same on all ESP32s
 const char* CAM_AP_NAME = "SRF-Door-Cam";
-const char* CAM_AP_PASS = "srf12345";
+const char* CAM_AP_PASS = "CHANGE_ME_PASSWORD";
 
 // Optional: home WiFi + Telegram. Leave "" to skip.
 // NOTE: if you use home WiFi, the CAM moves to the router's channel. Then set
