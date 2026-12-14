@@ -1,3 +1,5 @@
+![SRF Smart Home Security](docs/banner.svg)
+
 # SRF Smart Home Security - Team 22
 
 CDA4630 Embedded System Design 1, Fall 2026
