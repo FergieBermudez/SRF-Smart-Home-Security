@@ -280,21 +280,21 @@ footer{color:#4b5875;text-align:center;font-size:12px;margin-top:18px}
  <div id="state">—</div>
  <div id="stateSub">Connecting to the main board…</div>
  <div class="seg">
-  <button class="btn arm" onclick="cmd('a',this)">🔒 Arm</button>
-  <button class="btn dis" onclick="cmd('d',this)">🔓 Disarm</button>
-  <button class="btn" id="bUnlock" onclick="cmd('u',this)">🚪 Unlock <small>10 s</small></button>
-  <button class="btn" id="bFan" onclick="cmd('f',this)">🌀 Fan <small id="fanTxt">off</small></button>
+  <button class="btn arm" onclick="cmd('a',this)">Arm</button>
+  <button class="btn dis" onclick="cmd('d',this)">Disarm</button>
+  <button class="btn" id="bUnlock" onclick="cmd('u',this)">Unlock <small>10 s</small></button>
+  <button class="btn" id="bFan" onclick="cmd('f',this)">Fan <small id="fanTxt">off</small></button>
  </div>
- <div class="event"><span style="font-size:20px">🕑</span><div><b>LAST EVENT</b><span id="ev">—</span></div></div>
+ <div class="event"><div><b>LAST EVENT</b><span id="ev">—</span></div></div>
 </section>
 
 <section class="card">
- <h2>📹 Front door <div class="tabs"><button id="tLive" class="sel" onclick="camTab(0)">LIVE</button><button id="tLast" onclick="camTab(1)">LAST ALERT</button></div></h2>
+ <h2>Front door <div class="tabs"><button id="tLive" class="sel" onclick="camTab(0)">LIVE</button><button id="tLast" onclick="camTab(1)">LAST ALERT</button></div></h2>
  <div class="cam"><img id="cam" alt=""><div class="none" id="camNone">Camera offline<br>Is the ESP32-CAM on?</div><span class="tag" id="camTag">● LIVE</span></div>
 </section>
 
 <section class="card map">
- <h2>🏠 House</h2>
+ <h2>House</h2>
  <svg viewBox="0 0 320 214">
   <path d="M10 70L160 8L310 70" fill="none" stroke="#2c3b5c" stroke-width="4" stroke-linejoin="round"/>
   <rect x="24" y="66" width="272" height="112" rx="8" fill="#0b1220" stroke="#2c3b5c" stroke-width="3"/>
@@ -311,42 +311,42 @@ footer{color:#4b5875;text-align:center;font-size:12px;margin-top:18px}
 </section>
 
 <section class="card" id="c1">
- <h2>🛋️ Room 1 <span class="pill" id="on1">online</span></h2>
+ <h2>Room 1 <span class="pill" id="on1">online</span></h2>
  <div class="tiles">
-  <div class="tile" id="t_mot"><div class="top"><span class="em">🚶</span><i></i></div><span class="lbl">Motion</span><span class="val" id="v_mot">—</span></div>
-  <div class="tile" id="t_fire"><div class="top"><span class="em">🔥</span><i></i></div><span class="lbl">Fire</span><span class="val" id="v_fire">—</span></div>
-  <div class="tile" id="t_gas"><div class="top"><span class="em">💨</span><i></i></div><span class="lbl">Gas / smoke</span><span class="val" id="v_gas">—</span><div class="bar"><span id="gasBar"></span></div></div>
-  <div class="tile" id="t_temp"><div class="top"><span class="em">🌡️</span><i></i></div><span class="lbl">Temperature</span><span class="val" id="v_temp">—</span></div>
-  <div class="tile" id="t_panic" style="grid-column:span 2"><div class="top"><span class="em">🆘</span><i></i></div><span class="lbl">Panic button</span><span class="val" id="v_panic">—</span></div>
+  <div class="tile" id="t_mot"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Motion</span><span class="val" id="v_mot">—</span></div>
+  <div class="tile" id="t_fire"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Fire</span><span class="val" id="v_fire">—</span></div>
+  <div class="tile" id="t_gas"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Gas / smoke</span><span class="val" id="v_gas">—</span><div class="bar"><span id="gasBar"></span></div></div>
+  <div class="tile" id="t_temp"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Temperature</span><span class="val" id="v_temp">—</span></div>
+  <div class="tile" id="t_panic" style="grid-column:span 2"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Panic button</span><span class="val" id="v_panic">—</span></div>
  </div>
 </section>
 
 <section class="card" id="c2">
- <h2>🛏️ Room 2 <span class="pill" id="on2">online</span></h2>
+ <h2>Room 2 <span class="pill" id="on2">online</span></h2>
  <div class="tiles">
-  <div class="tile" id="t_snd"><div class="top"><span class="em">🔊</span><i></i></div><span class="lbl">Sound</span><span class="val" id="v_snd">—</span></div>
-  <div class="tile" id="t_wtr"><div class="top"><span class="em">💧</span><i></i></div><span class="lbl">Water leak</span><span class="val" id="v_wtr">—</span></div>
-  <div class="tile" id="t_safe" style="grid-column:span 2"><div class="top"><span class="em">🔐</span><i></i></div><span class="lbl">Safe</span><span class="val" id="v_safe">—</span></div>
+  <div class="tile" id="t_snd"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Sound</span><span class="val" id="v_snd">—</span></div>
+  <div class="tile" id="t_wtr"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Water leak</span><span class="val" id="v_wtr">—</span></div>
+  <div class="tile" id="t_safe" style="grid-column:span 2"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Safe</span><span class="val" id="v_safe">—</span></div>
  </div>
 </section>
 
 <section class="card" id="c3">
- <h2>🌳 Outside <span class="pill" id="on3">online</span></h2>
+ <h2>Outside <span class="pill" id="on3">online</span></h2>
  <div class="tiles">
-  <div class="tile" id="t_door"><div class="top"><span class="em">🚪</span><i></i></div><span class="lbl">Front door</span><span class="val" id="v_door">—</span></div>
-  <div class="tile" id="t_lock"><div class="top"><span class="em">🔒</span><i></i></div><span class="lbl">Door lock</span><span class="val" id="v_lock">—</span></div>
-  <div class="tile" id="t_porch"><div class="top"><span class="em">🧍</span><i></i></div><span class="lbl">Porch</span><span class="val" id="v_porch">—</span></div>
-  <div class="tile" id="t_car"><div class="top"><span class="em">🚗</span><i></i></div><span class="lbl">Driveway</span><span class="val" id="v_car">—</span></div>
-  <div class="tile" id="t_mat" style="grid-column:span 2"><div class="top"><span class="em">🟫</span><i></i></div><span class="lbl">Doormat</span><span class="val" id="v_mat">—</span></div>
+  <div class="tile" id="t_door"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Front door</span><span class="val" id="v_door">—</span></div>
+  <div class="tile" id="t_lock"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Door lock</span><span class="val" id="v_lock">—</span></div>
+  <div class="tile" id="t_porch"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Porch</span><span class="val" id="v_porch">—</span></div>
+  <div class="tile" id="t_car"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Driveway</span><span class="val" id="v_car">—</span></div>
+  <div class="tile" id="t_mat" style="grid-column:span 2"><div class="top"><span class="em"></span><i></i></div><span class="lbl">Doormat</span><span class="val" id="v_mat">—</span></div>
  </div>
 </section>
 
 <section class="card">
- <h2>⚙️ Outputs</h2>
- <div class="row"><span>📢 Siren</span><span id="o_siren">—</span></div>
- <div class="row"><span>🌀 Fan</span><span id="o_fan">—</span></div>
- <div class="row"><span>🔒 Door lock</span><span id="o_lock">—</span></div>
- <div class="row"><span>🛡️ System</span><span id="o_sys">—</span></div>
+ <h2>Outputs</h2>
+ <div class="row"><span>Siren</span><span id="o_siren">—</span></div>
+ <div class="row"><span>Fan</span><span id="o_fan">—</span></div>
+ <div class="row"><span>Door lock</span><span id="o_lock">—</span></div>
+ <div class="row"><span>System</span><span id="o_sys">—</span></div>
 </section>
 
 </div>
